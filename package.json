@@ -1,0 +1,75 @@
+{
+  "name": "briefyai",
+  "version": "1.0.0",
+  "description": "BriefyAI — Smart meeting briefs powered by AI",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "start": "electron .",
+    "build": "vite build",
+    "dist:win": "vite build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win",
+    "dist:mac": "vite build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac"
+  },
+  "dependencies": {
+    "@fluentui/react-components": "^9.55.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "cross-env": "^7.0.3",
+    "electron": "^33.0.0",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.0"
+  },
+  "build": {
+    "appId": "ai.briefy.app",
+    "productName": "BriefyAI",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "mayihear-api/dist/mayihear-api/",
+        "to": "mayihear-api/",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "mayihear-api/credentials/",
+        "to": "credentials/",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "mayihear-api/bin/",
+        "to": "bin/",
+        "filter": ["**/*"]
+      }
+    ],
+    "compression": "store",
+    "nsis": {
+      "allowElevation": true,
+      "differentialPackage": false
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.productivity",
+      "entitlementsInherit": "build-scripts/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "BriefyAI needs microphone access to record meeting audio.",
+        "NSScreenCaptureDescription": "BriefyAI needs screen recording access to capture system audio."
+      }
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  }
+}

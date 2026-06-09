@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.env
+*.json.bak
+mayihear-api/dist/
+mayihear-api/credentials/
+dist/
